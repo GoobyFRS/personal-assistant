@@ -24,6 +24,7 @@ A personal collection of reusable AI assistant building blocks.
 
 - [`caveman`](instructions/caveman.instructions.md): terse, low-token responses.
 - [`html-css-color-guide`](instructions/html-css-color-guide.instructions.md): accessible color rules for HTML/CSS/JS (60-30-10, backgrounds, text, gradients).
+- [`go`](instructions/go.instructions.md): idiomatic Go practices (scoped to `.go`, `go.mod`, `go.sum`).
 
 ## Install (Claude Code and/or GitHub Copilot)
 
