@@ -23,6 +23,7 @@ A personal collection of reusable AI assistant building blocks.
 ## Instructions
 
 - [`caveman`](instructions/caveman.instructions.md): terse, low-token responses.
+- [`html-css-color-guide`](instructions/html-css-color-guide.instructions.md): accessible color rules for HTML/CSS/JS (60-30-10, backgrounds, text, gradients).
 
 ## Install (Claude Code and/or GitHub Copilot)
 
@@ -45,4 +46,4 @@ Files are authored once, in Copilot's format, and symlinked into each tool's use
 
 - Skills: standard Agent Skills format; works in both tools unchanged.
 - Agents: `*.agent.md` with `name` (lowercase-hyphen, required by Claude Code) and `description`. Avoid tool-specific frontmatter such as `tools` unless both tools accept it.
-- Instructions: `*.instructions.md` with `applyTo` for Copilot. Claude Code ignores `applyTo` and loads the rule always.
+- Instructions: `*.instructions.md` with `applyTo` for Copilot. Claude Code ignores `applyTo`; add a matching `paths:` list to scope the rule, otherwise it always loads.
