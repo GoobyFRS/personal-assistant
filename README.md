@@ -1,2 +1,48 @@
 # personal-assistant
+
 Goobs Hand Selected AI Slop
+
+A personal collection of reusable AI assistant building blocks.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `skills/` | Agent Skills. One folder per skill, each with a `SKILL.md` (frontmatter `name` + `description`). |
+| `agents/` | Subagent definitions (Markdown with frontmatter), e.g. for `.claude/agents/`. |
+| `instructions/` | Reusable instruction snippets, e.g. `CLAUDE.md` / `AGENTS.md` fragments and prompts. |
+
+## Skills
+
+- [`mojang-minecraft-api`](skills/mojang-minecraft-api/SKILL.md): working with Mojang's Minecraft Java Edition APIs.
+
+## Agents
+
+- [`caveman`](agents/caveman.agent.md): terse, low-token agent ("Caveman Mode").
+
+## Instructions
+
+- [`caveman`](instructions/caveman.instructions.md): terse, low-token responses.
+
+## Install (Claude Code and/or GitHub Copilot)
+
+Files are authored once, in Copilot's format, and symlinked into each tool's user directory, so edits here apply everywhere.
+
+```sh
+./install.sh              # both tools
+./install.sh --claude     # Claude Code only
+./install.sh --copilot    # Copilot only
+./install.sh --dry-run    # preview
+```
+
+| Type | Claude Code | Copilot |
+| --- | --- | --- |
+| Skills | `~/.claude/skills/<name>/` | `~/.copilot/skills/<name>/` |
+| Agents | `~/.claude/agents/<name>.md` | `~/.copilot/agents/<name>.agent.md` and VS Code `User/prompts/` |
+| Instructions | `~/.claude/rules/<name>.md` | VS Code `User/prompts/<name>.instructions.md` |
+
+## Authoring rules
+
+- Skills: standard Agent Skills format; works in both tools unchanged.
+- Agents: `*.agent.md` with `name` (lowercase-hyphen, required by Claude Code) and `description`. Avoid tool-specific frontmatter such as `tools` unless both tools accept it.
+- Instructions: `*.instructions.md` with `applyTo` for Copilot. Claude Code ignores `applyTo` and loads the rule always.
