@@ -44,6 +44,17 @@ Files are authored once, in Copilot's format, and symlinked into each tool's use
 | Agents | `~/.claude/agents/<name>.md` | `~/.copilot/agents/<name>.agent.md` and VS Code `User/prompts/` |
 | Instructions | `~/.claude/rules/<name>.md` | VS Code `User/prompts/<name>.instructions.md` |
 
+### Turn off Caveman Mode
+
+`install.sh` links everything, including the `caveman` instructions, which apply to every session. To turn them off (the opt-in `caveman` agent stays available):
+
+```sh
+rm ~/.claude/rules/caveman.md
+rm ~/Library/Application\ Support/Code/User/prompts/caveman.instructions.md
+```
+
+This removes only the symlinks. Re-running `./install.sh` restores them.
+
 ## Authoring rules
 
 - Skills: standard Agent Skills format; works in both tools unchanged.
