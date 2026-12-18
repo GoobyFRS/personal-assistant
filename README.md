@@ -15,6 +15,7 @@ A personal collection of reusable AI assistant building blocks.
 ## Skills
 
 - [`mojang-minecraft-api`](skills/mojang-minecraft-api/SKILL.md): working with Mojang's Minecraft Java Edition APIs.
+- [`merged`](skills/merged/SKILL.md): say "merged" to switch to main, pull, close the PR's issues, and delete its branch and worktree (local + GitHub).
 
 ## Agents
 
