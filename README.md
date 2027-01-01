@@ -44,13 +44,24 @@ Files are authored once, in Copilot's format, and symlinked into each tool's use
 | Agents | `~/.claude/agents/<name>.md` | `~/.copilot/agents/<name>.agent.md` and VS Code `User/prompts/` |
 | Instructions | `~/.claude/rules/<name>.md` | VS Code `User/prompts/<name>.instructions.md` |
 
+### Windows
+
+Turn on Developer Mode (`start ms-settings:developers`) so symlinks can be created, then run `./install.sh` from Git Bash. VS Code files go to `%APPDATA%\Code\User\prompts\`.
+
 ### Turn off Caveman Mode
+
+For one Claude Code session, leave the links in place and exclude the rule:
+
+```sh
+claude --settings '{"claudeMdExcludes":["**/.claude/rules/caveman.md"]}'
+```
 
 `install.sh` links everything, including the `caveman` instructions, which apply to every session. To turn them off (the opt-in `caveman` agent stays available):
 
 ```sh
 rm ~/.claude/rules/caveman.md
-rm ~/Library/Application\ Support/Code/User/prompts/caveman.instructions.md
+rm ~/Library/Application\ Support/Code/User/prompts/caveman.instructions.md   # macOS
+rm "$APPDATA/Code/User/prompts/caveman.instructions.md"                      # Windows (Git Bash)
 ```
 
 This removes only the symlinks. Re-running `./install.sh` restores them.

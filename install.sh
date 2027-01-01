@@ -17,6 +17,22 @@ CLAUDE_DIR="$HOME/.claude"
 COPILOT_DIR="$HOME/.copilot"                                   # Copilot CLI + VS Code skills/agents
 VSCODE_PROMPTS="$HOME/Library/Application Support/Code/User/prompts"  # VS Code user instructions/agents (macOS)
 
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)                                        # Windows (Git Bash)
+    VSCODE_PROMPTS="$(cygpath -u "$APPDATA")/Code/User/prompts"
+    # Real symlinks or an error; Git Bash's ln -s otherwise silently copies.
+    export MSYS=winsymlinks:nativestrict CYGWIN=winsymlinks:nativestrict
+    if [ $dry -eq 0 ]; then
+      probe="$(mktemp -d)"
+      if ! ln -s "$REPO/README.md" "$probe/link" 2>/dev/null; then
+        rm -rf "$probe"
+        echo "Cannot create symlinks. Turn on Windows Developer Mode (start ms-settings:developers), then re-run." >&2
+        exit 1
+      fi
+      rm -rf "$probe"
+    fi ;;
+esac
+
 link() { # src dest
   if [ $dry -eq 1 ]; then echo "link $2 -> $1"; return; fi
   mkdir -p "$(dirname "$2")"
